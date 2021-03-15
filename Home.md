@@ -1,12 +1,64 @@
-[guidelines](https://github.com/ansible/ansible-hub-ui/blob/master/developer_guidelines.md)
-[project wiki](https://github.com/ansible/galaxy_ng/wiki/)
+[guidelines](https://github.com/ansible/ansible-hub-ui/blob/master/developer_guidelines.md)  
+[project wiki](https://github.com/ansible/galaxy_ng/wiki/)  
 [Devel setup](https://github.com/ansible/galaxy_ng/wiki/Development-Setup)
+
 
 ### Install
 
+Fork [backend](https://github.com/ansible/galaxy_ng) and [the UI](https://github.com/ansible/ansible-hub-ui), and clone...
+
+```sh
+GITHUB_USER=himdel
+
+git clone git@github.com:$GITHUB_USER/galaxy_ng.git
+git clone git@github.com:$GITHUB_USER/ansible-hub-ui.git
+
+cd galaxy_ng
+git remote add upstream https://github.com/ansible/galaxy_ng
+
+cd ../ansible-hub-ui
+git remote add upstream https://github.com/ansible/ansible-hub-ui
+```
+
+Set up..
+
+```sh
+cd ansible-hub-ui
+UI_DIR=`pwd`
+
+cd ../galaxy_ng
+cp .compose.env.example .compose.env
+sed -i 's#^.*ANSIBLE_HUB_UI_PATH.*$#ANSIBLE_HUB_UI_PATH='\'$UI_DIR\''#' .compose.env
+
+# build
+./compose build
+
+# load initial data
+./compose up -d postgres redis
+./compose run --rm api manage migrate
+./compose run --rm -e PULP_FIXTURE_DIRS='["/src/galaxy_ng/dev/automation-hub"]' api manage loaddata initial_data.json
+./compose down
+```
+
+
 ### Rebuild after update
 
+```sh
+cd galaxy_ng
+./compose down # if running
+./compose build
+```
+
+
 ### Run
+
+```sh
+cd galaxy_ng
+./compose up
+```
+
+Just ^C to stop (foreground), or `./compose down` when running `./compose up -d` (background).
+
 
 ### Run integration tests
 
@@ -25,13 +77,54 @@ Create `ansible-hub-ui/test/cypress.env.json`:
 Run
 
 ```sh
-cd ansible-hub-ui/test
+cd ansible-hub-ui/test # test/
 npm ci
 npm run cypress:chrome # or cypress:chromium or cypress:firefox
 ```
 
 ### Run python console
 
+```sh
+cd galaxy_ng
+./compose run --rm api manage shell # skip shell to see more tasks
+```
+
+
+### Run a second/third environment
+
+[PR](https://github.com/ansible/galaxy_ng/pull/667)
+
+```sh
+cd galaxy_ng
+./compose down  # can't run both at the same time
+export DEV_IMAGE_SUFFIX=any_unique_string
+./compose build
+# see "load initial data"..
+./compose up
+```
+
+
 ### Cleanup
 
+```sh
+cd galaxy_ng
+./compose down -v # stop and drop data
+# see "load initial data" above
+```
+
+or
+
+```
+docker system prune -v # remove all built containers and data
+# see "build" and "load initial data" above
+```
+
+
 ### Common errors
+
+`VersionConflict` during `./compose up`:
+`pkg_resources.VersionConflict: (pulp-ansible 0.7.0 (/venv/lib/python3.6/site-packages), Requirement.parse('pulp-ansible==0.7.1'))
+Solution: rebuild
+
+Hang during `./compose build` (but not the ~10 minutes on `chown`):
+check the firewall is allowing connections betweeen docker containers, or disable firewall
