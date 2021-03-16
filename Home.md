@@ -3,12 +3,23 @@
 [Devel setup](https://github.com/ansible/galaxy_ng/wiki/Development-Setup)
 
 
+### Prelude
+
+First set up your github account to
+
+* [use ssh keys](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
+* [use 2fa](https://docs.github.com/en/github/authenticating-to-github/configuring-two-factor-authentication)
+* [use gpg](https://docs.github.com/articles/about-gpg/)
+
+And remember to [sign](https://docs.github.com/en/github/authenticating-to-github/signing-commits) any commits pushed to the galaxy_ng repo.
+
+
 ### Install
 
 Fork [backend](https://github.com/ansible/galaxy_ng) and [the UI](https://github.com/ansible/ansible-hub-ui), and clone...
 
 ```sh
-GITHUB_USER=himdel
+GITHUB_USER=himdel # update accordingly
 
 git clone git@github.com:$GITHUB_USER/galaxy_ng.git
 git clone git@github.com:$GITHUB_USER/ansible-hub-ui.git
@@ -91,7 +102,7 @@ cd galaxy_ng
 
 ### Run database console, dump database
 
-```
+```sh
 cd galaxy_ng
 # compose up must be running already
 ./compose exec postgres psql -U galaxy_ng galaxy_ng
@@ -101,7 +112,7 @@ the credentials come from `galaxy_ng/dev/common/postgres.env`.
 
 For pg_dump (FIXME: once https://github.com/ansible/galaxy_ng/pull/691 is merged):
 
-```
+```sh
 cd galaxy_ng
 # compose up must be running already
 ./compose exec postgres pg_dump -U galaxy_ng galaxy_ng -Fc > pg.dump
@@ -109,7 +120,7 @@ cd galaxy_ng
 
 Ang pg_restore:
 
-```
+```sh
 cd galaxy_ng
 # compose up must be running already
 ./compose exec -T postgres pg_restore -U galaxy_ng -d galaxy_ng -cC /dev/stdin < pg.dump
@@ -141,7 +152,7 @@ cd galaxy_ng
 
 or
 
-```
+```sh
 docker system prune -v # remove all built containers and data
 # see "build" and "load initial data" above
 ```
