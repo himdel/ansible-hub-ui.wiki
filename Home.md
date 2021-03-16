@@ -89,6 +89,33 @@ cd galaxy_ng
 ./compose run --rm api manage shell # skip shell to see more tasks
 ```
 
+### Run database console, dump database
+
+```
+cd galaxy_ng
+# compose up must be running already
+./compose exec postgres psql -U galaxy_ng galaxy_ng
+```
+
+the credentials come from `galaxy_ng/dev/common/postgres.env`.
+
+For pg_dump (FIXME: once https://github.com/ansible/galaxy_ng/pull/691 is merged):
+
+```
+cd galaxy_ng
+# compose up must be running already
+./compose exec postgres pg_dump -U galaxy_ng galaxy_ng -Fc > pg.dump
+```
+
+Ang pg_restore:
+
+```
+cd galaxy_ng
+# compose up must be running already
+./compose exec -T postgres pg_restore -U galaxy_ng -d galaxy_ng -cC /dev/stdin < pg.dump
+./compose run --rm api manage migrate
+```
+FIXME: this ^ doesn't quite work, complains if the file has errors, but doesn't rewrite the db?
 
 ### Run a second/third environment
 
