@@ -39,7 +39,7 @@ UI_DIR=`pwd`
 
 cd ../galaxy_ng
 cp .compose.env.example .compose.env
-sed -i 's#^.*ANSIBLE_HUB_UI_PATH.*$#ANSIBLE_HUB_UI_PATH='\'$UI_DIR\''#' .compose.env
+sed -i 's#^.*ANSIBLE_HUB_UI_PATH.*$#ANSIBLE_HUB_UI_PATH='\'"$UI_DIR"\''#' .compose.env
 
 # build
 ./compose build
@@ -122,11 +122,14 @@ Ang pg_restore:
 
 ```sh
 cd galaxy_ng
-# compose up must be running already
+# compose must be down
+./compose up -d postgres redis
 ./compose exec -T postgres pg_restore -U galaxy_ng -d galaxy_ng -cC /dev/stdin < pg.dump
 ./compose run --rm api manage migrate
+./compose down
 ```
-FIXME: this ^ doesn't quite work, complains if the file has errors, but doesn't rewrite the db?
+FIXME: does this ^ work yet? needs pg superuser?
+
 
 ### Run a second/third environment
 
@@ -139,6 +142,7 @@ export DEV_IMAGE_SUFFIX=any_unique_string
 ./compose build
 # see "load initial data"..
 ./compose up
+unset DEV_IMAGE_SUFFIX
 ```
 
 
