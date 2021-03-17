@@ -10,6 +10,7 @@ First set up your github account to
 * [use ssh keys](https://docs.github.com/en/github/authenticating-to-github/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent)
 * [use 2fa](https://docs.github.com/en/github/authenticating-to-github/configuring-two-factor-authentication)
 * [use gpg](https://docs.github.com/articles/about-gpg/)
+  * ! the gpg email must match `git config --global user.email`
 
 And remember to [sign](https://docs.github.com/en/github/authenticating-to-github/signing-commits) any commits pushed to the galaxy_ng repo.
 
