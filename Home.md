@@ -35,12 +35,13 @@ git remote add upstream https://github.com/ansible/ansible-hub-ui
 Set up..
 
 ```sh
-cd ansible-hub-ui
-UI_DIR=`pwd`
-
-cd ../galaxy_ng
-cp .compose.env.example .compose.env
-sed -i 's#^.*ANSIBLE_HUB_UI_PATH.*$#ANSIBLE_HUB_UI_PATH='\'"$UI_DIR"\''#' .compose.env
+# UI inside docker
+#cd ansible-hub-ui
+#UI_DIR=`pwd`
+#
+#cd ../galaxy_ng
+#cp .compose.env.example .compose.env
+#sed -i 's#^.*ANSIBLE_HUB_UI_PATH.*$#ANSIBLE_HUB_UI_PATH='\'"$UI_DIR"\''#' .compose.env
 
 # build
 ./compose build
