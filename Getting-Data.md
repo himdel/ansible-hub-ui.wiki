@@ -17,4 +17,11 @@ TODO
 
 ### Container Registry
 
-TODO
+```
+docker login localhost:5001
+for foo in  postgres mongo redis node  ; do
+  docker pull $foo
+  docker image tag $foo localhost:5001/$foo:latest
+  docker push localhost:5001/$foo:latest
+done
+```
