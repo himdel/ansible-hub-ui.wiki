@@ -53,6 +53,9 @@ Set up..
 ./compose down
 ```
 
+### Get more than initial data
+
+https://github.com/himdel/ansible-hub-ui/wiki/Getting-Data
 
 ### Rebuild after update
 
