@@ -117,7 +117,7 @@ cd galaxy_ng
 
 the credentials come from `galaxy_ng/dev/common/postgres.env`.
 
-For pg_dump (FIXME: once https://github.com/ansible/galaxy_ng/pull/691 is merged):
+For pg_dump:
 
 ```sh
 cd galaxy_ng
