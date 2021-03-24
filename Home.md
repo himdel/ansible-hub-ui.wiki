@@ -81,11 +81,13 @@ Create `ansible-hub-ui/test/cypress.env.json`:
 
 ```json
 {
-    "prefix": "/api/automation-hub",
+    "prefix": "/api/automation-hub/",
     "username": "admin",
     "password": "admin"
 }
 ```
+
+(Don't forget the trailing slash ;).)
 
 Run
 
