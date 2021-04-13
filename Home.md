@@ -35,13 +35,9 @@ git remote add upstream https://github.com/ansible/ansible-hub-ui
 Set up..
 
 ```sh
-# UI inside docker
-#cd ansible-hub-ui
-#UI_DIR=`pwd`
-#
-#cd ../galaxy_ng
-#cp .compose.env.example .compose.env
-#sed -i 's#^.*ANSIBLE_HUB_UI_PATH.*$#ANSIBLE_HUB_UI_PATH='\'"$UI_DIR"\''#' .compose.env
+# copy the example env
+cd galaxy_ng
+cp .compose.env.example .compose.env
 
 # build
 ./compose build
@@ -49,7 +45,7 @@ Set up..
 # load initial data
 ./compose up -d postgres redis
 ./compose run --rm api manage migrate
-./compose run --rm -e PULP_FIXTURE_DIRS='["/src/galaxy_ng/dev/automation-hub"]' api manage loaddata initial_data.json
+./compose run --rm -e PULP_FIXTURE_DIRS='["/src/galaxy_ng/dev/automation-hub"]' api manage loaddata initial_data.json # TODO not anymore?
 ./compose down
 ```
 
@@ -68,12 +64,21 @@ cd galaxy_ng
 
 ### Run
 
+The backend...
+
 ```sh
 cd galaxy_ng
 ./compose up
 ```
 
 Just ^C to stop (foreground), or `./compose down` when running `./compose up -d` (background).
+
+...And the UI:
+
+```sh
+cd ansible-hub-ui
+npm run start-standalone
+```
 
 
 ### Run integration tests
@@ -95,6 +100,7 @@ Create `ansible-hub-ui/test/cypress.env.json`:
 Run
 
 ```sh
+# while backend & ui are running
 cd ansible-hub-ui/test # test/
 npm ci
 npm run cypress:chrome # or cypress:chromium or cypress:firefox
