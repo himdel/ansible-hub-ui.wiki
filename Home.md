@@ -174,6 +174,10 @@ docker system prune -v # remove all built containers and data
 # see "build" and "load initial data" above
 ```
 
+### Debugging pulp workers
+
+http://localhost:5001/pulp/api/v3/status/
+
 
 ### Common errors
 
