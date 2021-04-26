@@ -47,12 +47,45 @@
   * has tabs, as params
     * Edit details
     * Edit resources
-  * Cancel links go to `/ui/my-namespaces/:namespace`
+  * Save/Cancel links go to `/ui/my-namespaces/:namespace`
 
-`/ui/my-namespaces/:namespace` - My Collections under a namespace (alias)
+* `/ui/my-namespaces/:namespace` - My Collections under a namespace (alias)
   * identical to `/ui/repo/:selectedRepo/my-namespaces/:namespace`
   * linked from `/ui/my-namespaces/edit/:namespace`
 
-`/ui/my-imports?namespace=:namespace` - Imports filtered by namespace
+* `/ui/my-imports?namespace=:namespace` - Imports filtered by namespace
   * linked from `/ui/repo/:selectedRepo/my-namespaces/:namespace`, `/ui/my-namespaces/:namespace`, 
   * links go to `/ui/repo/:selectedRepo/:namespace/:collection`
+
+* `/ui/repositories` - Repository Management
+  * menu item
+  * has tabs, as params
+    * Local
+      * links to `/ui/token`
+    * Remote
+      * has an "Edit"/"Configure" modal
+
+* `/ui/token` - Token Management
+  * menu item "API Token"
+  * linked from Local `/ui/repositories`
+
+* `/ui/approval-dashboard` - Approval dashboard
+  * menu item "Approval"
+  * links go to `/ui/repo/:selectedRepo/:namespace/:collection`
+  * has an "View Import Log" action, links to `/ui/my-imports?namespace&collection&version`
+
+* `/ui/containers` - Container Registry
+  * menu item
+  * TODO
+
+* `/ui/users` - Users
+  * menu item
+  * TODO
+
+* `/ui/group-list` - Groups
+  * menu item
+  * TODO
+
+* `/ui/settings/user-profile` - User menu > My Profile
+  * dropdown item
+  * TODO
