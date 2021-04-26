@@ -171,6 +171,7 @@
 
 Unreachable? routes?
 
+```
   collection = '/:namespace/:collection',
   collectionContentDocs = '/:namespace/:collection/content/:type/:name',
   collectionContentDocsByRepo = '/repo/:repo/:namespace/:collection/content/:type/:name',
@@ -182,8 +183,12 @@ Unreachable? routes?
   namespace = '/:namespace',
   partners = '/partners',
   search = '/',
+```
 
 Special routes?
+
+```
   login = '/login',
   logout = '/logout',
   notFound = '/not-found',
+```
