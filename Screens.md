@@ -82,7 +82,7 @@
   * linked from `/ui/containers`
   * has an "Add" readme mode (no params or routes)
   * has an "Edit" repository modal
-  * has tabs, as routes
+  * has tabs, as routes (tabs are not links, TODO `CollectionHeader` `renderTabs` has a better version) 
 
 * `/ui/containers/:container/_content/activity` - Container detail, tab Activity
   * links `/ui/containers/:container/_content/images/:image` (shas or tags)
