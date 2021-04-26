@@ -76,7 +76,27 @@
 
 * `/ui/containers` - Container Registry
   * menu item
-  * TODO
+  * links to `/ui/containers/:container` (can be `foo/bar` or `foo`)
+
+* `/ui/containers/:container` - Container detail, tab Detail
+  * linked from `/ui/containers`
+  * has an "Add" readme mode (no params or routes)
+  * has an "Edit" repository modal
+  * has tabs, as routes
+
+* `/ui/containers/:container/_content/activity` - Container detail, tab Activity
+  * links `/ui/containers/:container/_content/images/:image` (shas or tags)
+  * has an "Edit" repository modal
+  * has tabs, as routes
+
+* `/ui/containers/:container/_content/images` - Container detail, tab Images
+  * links `/ui/containers/:container/_content/images/:image` (shas or tags)
+  * has an "Edit tags" modal
+  * has an "Edit" repository modal
+  * has tabs, as routes
+
+* `/ui/containers/:container/_content/images/:image` - Image layers
+  * linked from `/ui/containers/:container/_content/activity`, `/ui/containers/:container/_content/images`
 
 * `/ui/users` - Users
   * menu item
