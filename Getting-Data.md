@@ -25,3 +25,7 @@ for foo in  postgres mongo redis node  ; do
   docker push localhost:5001/$foo:latest
 done
 ```
+
+### Remote remotes
+
+follow https://console.redhat.com/ansible/automation-hub/token to configure sync
