@@ -1,21 +1,27 @@
 ### Collections
 
-can be uploaded through My Namespaces > detail > Upload Collection,
+can be uploaded through Collections > Namespaces > tab My namespaces > detail > Upload Collection,
 once a namespace of the appropriate name exists (`namespace-collection-version.tar.gz`)
 
-### Namespaces / My Namespaces
+(can be *downloaded* from https://galaxy.ansible.com/)
 
-can be created manually - My Namespaces > Create
+### Namespaces
 
-### Users / Groups
+can be created manually - Collections > Namespaces > Create
 
-can be created manually
+### Repositories
+
+(both local and remote repositories are a fixed list now)
+
+follow https://console.redhat.com/ansible/automation-hub/token to *configure* a remote to sync
 
 ### Approval
 
-TODO
+TODO import a collection, and change a setting?
 
-### Container Registry
+### Containers / Execution Environments
+
+#### local 
 
 ```
 docker login localhost:5001
@@ -26,6 +32,35 @@ for foo in  postgres mongo redis node  ; do
 done
 ```
 
-### Remote remotes
+#### remote
 
-follow https://console.redhat.com/ansible/automation-hub/token to configure sync
+can be added manually - Execution Environments > Execution Environments > Add remote repository,
+once a registry exists
+
+### Controllers
+
+Needs a change in `galaxy_ng/galaxy_ng/app/settings.py` to see any controllers:
+
+```diff
+diff --git a/galaxy_ng/app/settings.py b/galaxy_ng/app/settings.py
+index 7a84dfb..beeecac 100644
+--- a/galaxy_ng/app/settings.py
++++ b/galaxy_ng/app/settings.py
+@@ -314,1 +314,1 @@
+-CONNECTED_ANSIBLE_CONTROLLERS = []
++CONNECTED_ANSIBLE_CONTROLLERS = ['https://example.com']
+```
+
+### Remote Registries
+
+can be added manually - Execution Environments > Remote Registries > Add remote registry
+
+TODO candidates, dockerhub?
+
+### Tasks
+
+just import a container or collection, or sync
+
+### Users / Groups
+
+can be created manually
