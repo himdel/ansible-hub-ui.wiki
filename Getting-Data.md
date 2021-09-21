@@ -51,6 +51,8 @@ index 7a84dfb..beeecac 100644
 +CONNECTED_ANSIBLE_CONTROLLERS = ['https://example.com']
 ```
 
+or the same in a `PULP_CONNECTED_ANSIBLE_CONTROLLERS` env variable, works in `.compose.env`
+
 ### Remote Registries
 
 can be added manually - Execution Environments > Remote Registries > Add remote registry
