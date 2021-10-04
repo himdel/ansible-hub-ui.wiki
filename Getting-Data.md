@@ -57,7 +57,13 @@ or the same in a `PULP_CONNECTED_ANSIBLE_CONTROLLERS` env variable, works in `.c
 
 can be added manually - Execution Environments > Remote Registries > Add remote registry
 
-TODO candidates, dockerhub?
+**registry url**: https://registry.hub.docker.com
+(any name; no username/password)
+
+(Then add a remote EE:
+remote upstream_name: `library/alpine` (_/alpine on dockerhub becomes library/alpine)
+include tags: `latest` (otherwise it will fail trying to download too many images)
+)
 
 ### Tasks
 
