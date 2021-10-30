@@ -1,3 +1,5 @@
+(see also https://github.com/himdel/ansible-hub-ui/issues/1 )
+
 * `/ui/repo/:selectedRepo/` - Collections
   * menu item
   * links to `/ui/repo/:selectedRepo/:namespace/:collection`
