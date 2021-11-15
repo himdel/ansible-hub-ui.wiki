@@ -11,6 +11,7 @@ First set up your github account to
 * [use 2fa](https://docs.github.com/en/github/authenticating-to-github/configuring-two-factor-authentication)
 * [use gpg](https://docs.github.com/articles/about-gpg/)
   * ! the gpg email must match `git config --global user.email`
+  * TODO https://github.blog/2021-11-15-highlights-from-git-2-34/#tidbits .. git 2.34+ can sign with ssh keys when openssh 8 is available
 
 And remember to [sign](https://docs.github.com/en/github/authenticating-to-github/signing-commits) any commits pushed to the galaxy_ng repo.
 
