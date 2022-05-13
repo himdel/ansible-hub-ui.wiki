@@ -181,6 +181,23 @@ docker system prune -v # remove all built containers and data
 http://localhost:5001/pulp/api/v3/status/
 
 
+### Debugging SQL
+
+```diff
+diff --git a/dev/docker-compose.yml b/dev/docker-compose.yml
+index 83ce328..962a67b 100644
+--- a/dev/docker-compose.yml
++++ b/dev/docker-compose.yml
+@@ -111,6 +111,7 @@ services:
+       - "5432:5432"
+     env_file:
+       - './common/postgres.env'
++    command: 'postgres -c log_destination=stderr -c log_min_duration_statement=0 -c log_statement=all'
+     volumes:
+       - "pg_data:/var/lib/postgresql/data"
+ 
+```
+
 ### Common errors
 
 `VersionConflict` during `./compose up`:
