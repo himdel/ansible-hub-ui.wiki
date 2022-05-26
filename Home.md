@@ -145,6 +145,15 @@ cd galaxy_ng
 ```
 FIXME: does this ^ work yet? needs pg superuser?
 
+Also, since https://github.com/ansible/galaxy_ng/pull/1281:
+
+```
+# create a database dump and save it to db_snapshots/{$NAME:-galaxy}.backup
+make docker/db_snapshot
+# restore the database from db_snapshots/${NAME:-galaxy}.backup
+make docker/db_restore
+```
+
 
 ### Run a second/third environment
 
