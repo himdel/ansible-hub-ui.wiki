@@ -40,14 +40,12 @@ Set up..
 cd galaxy_ng
 cp .compose.env.example .compose.env
 
-# build
-./compose build
+# build, run migrations, import initial data
+make docker/all
 
-# load initial data
-./compose up -d postgres redis
-./compose run --rm api manage migrate
-#./compose run --rm -e PULP_FIXTURE_DIRS='["/src/galaxy_ng/dev/automation-hub"]' api manage loaddata initial_data.json # TODO not anymore?
+# change admin password if needed
 ./compose run --rm api manage reset-admin-password --password admin
+
 ./compose down
 ```
 
@@ -61,6 +59,8 @@ https://github.com/himdel/ansible-hub-ui/wiki/Getting-Data
 cd galaxy_ng
 ./compose down # if running
 ./compose build
+make docker/migrate
+./compose down
 ```
 
 
