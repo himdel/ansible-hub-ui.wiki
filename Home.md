@@ -215,3 +215,16 @@ Solution: rebuild
 
 Hang during `./compose build` (but not the ~10 minutes on `chown`):
 check the firewall is allowing connections betweeen docker containers, or disable firewall
+
+### Merge locale updates
+
+UI:
+
+    git checkout upstream/stable-4.6 -- locale/ # or wherever from
+    npm run gettext:extract
+    npm run gettext:compile
+
+API:
+
+    git checkout upstream/stable-4.6 -- galaxy_ng/locale/ # or wherever from
+    make docker/translations
