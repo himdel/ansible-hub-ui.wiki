@@ -69,6 +69,17 @@ include tags: `latest` (otherwise it will fail trying to download too many image
 
 just import a container or collection, or sync
 
-### Users / Groups
+### Users / Groups / Roles
 
 can be created manually
+
+### Legacy Roles / Namespaces
+
+```
+curl \
+    -u admin:admin \
+    -H 'Content-Type: application/json' \
+    -X POST \
+    -d '{"github_user": "geerlingguy", "role_name": "docker"}' \
+    http://localhost:5001/api/v1/sync/
+```
