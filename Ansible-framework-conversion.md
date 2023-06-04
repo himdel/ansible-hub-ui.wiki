@@ -16,6 +16,8 @@
 ![Screenshot 2023-05-19 at 3 21 28 PM](https://github.com/himdel/ansible-hub-ui/assets/289743/bf08846f-2bf5-43e5-9c3f-c9d5795db5dd)
 ![Screenshot 2023-05-19 at 3 26 08 PM](https://github.com/himdel/ansible-hub-ui/assets/289743/40924d54-5181-4c57-a848-eb29162c55c9)
 
+(the column count is configurable in localstorage)
+
 ---
 
 ### Detail screens / special
@@ -26,3 +28,7 @@
 
 ![Screenshot 2023-05-22 at 9 34 16 AM](https://github.com/himdel/ansible-hub-ui/assets/289743/bd9c2d5a-9ad9-437c-a2c8-5dc9b4af5c22)
 ![Screenshot 2023-05-22 at 9 35 38 AM](https://github.com/himdel/ansible-hub-ui/assets/289743/d268f843-9b01-4d82-a672-eed758e7496f)
+
+(except the error message should align with the buttons)
+
+(?): "Create organization" .. is that a convention we should follow? (vs "Create"/"Save" in Hub)
