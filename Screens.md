@@ -1,3 +1,5 @@
+(OBSOLETE: last edit Oct 2021)
+
 (see also https://github.com/himdel/ansible-hub-ui/issues/1 )
 
 * `/ui/repo/:selectedRepo/` - Collections
