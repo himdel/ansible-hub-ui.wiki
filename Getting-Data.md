@@ -11,7 +11,9 @@ can be created manually - Collections > Namespaces > Create
 
 ### Repositories
 
-(both local and remote repositories are a fixed list now)
+~~(both local and remote repositories are a fixed list now)~~
+
+Repositories and Remotes can be created in the UI
 
 follow https://console.redhat.com/ansible/automation-hub/token to *configure* a remote to sync
 
