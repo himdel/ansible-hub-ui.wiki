@@ -85,3 +85,7 @@ curl \
     -d '{"github_user": "geerlingguy", "role_name": "docker"}' \
     http://localhost:5001/api/v1/sync/
 ```
+
+### marks
+
+CollectionVersionMark https://github.com/pulp/pulp_ansible/pull/1326
