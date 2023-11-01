@@ -86,6 +86,8 @@ curl \
     http://localhost:5001/api/v1/sync/
 ```
 
+regenerate tag counts: `oci-env pulpcore-manager populate-role-tags`
+
 ### marks
 
 CollectionVersionMark https://github.com/pulp/pulp_ansible/pull/1326
