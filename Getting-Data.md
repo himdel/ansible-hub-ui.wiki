@@ -5,6 +5,17 @@ once a namespace of the appropriate name exists (`namespace-collection-version.t
 
 (can be *downloaded* from https://galaxy.ansible.com/)
 
+#### collection sync
+
+edit `community` remote, use this for `requirements.yml`:
+
+```
+collections:
+- name: community.general
+```
+
+then sync the `community` *repository*
+
 ### Namespaces
 
 can be created manually - Collections > Namespaces > Create
