@@ -5,6 +5,19 @@ once a namespace of the appropriate name exists (`namespace-collection-version.t
 
 (can be *downloaded* from https://galaxy.ansible.com/)
 
+#### cli upload
+
+To generate & upload a new collection: `galaxykit collection upload`
+
+To upload an existing tarball:
+
+```
+UPLOAD_URL=http://localhost:8002/api/automation-hub/v3/plugin/ansible/content/staging/collections/artifacts/
+FILENAME="foo-bar-1.2.3.tar.gz"
+
+curl -X POST "$UPLOAD_URL" -u admin:admin -F file=@"$FILENAME"
+```
+
 #### collection sync
 
 edit `community` remote, use this for `requirements.yml`:
