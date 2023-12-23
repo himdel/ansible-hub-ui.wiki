@@ -13,5 +13,9 @@
 4.6
 ![crop20230404181758](https://user-images.githubusercontent.com/289743/229885673-48364982-007e-4b01-aeef-18bec2f8237a.png)
 
-4.7
+4.7 & 4.8
 ![crop20230404182348](https://user-images.githubusercontent.com/289743/229885689-31b14905-c43c-47ca-b048-9e5206b65bf2.png)
+
+4.9
+![20231223231803](https://github.com/himdel/ansible-hub-ui/assets/289743/b564b972-13b8-4155-af25-5a8ec258791c)
+
