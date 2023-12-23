@@ -237,3 +237,11 @@ API:
 
     git checkout upstream/stable-4.6 -- galaxy_ng/locale/ # or wherever from
     make docker/translations
+
+
+### Update cloud menus
+
+See https://github.com/RedHatInsights/chrome-service-backend/pull/66/files.
+Each dir corresponds to a different stage/prod, stable/beta combination.
+
+(Used to be https://github.com/RedHatInsights/cloud-services-config/pull/863/ , with branches per combination.)
