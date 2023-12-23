@@ -155,6 +155,15 @@ make docker/db_restore
 ```
 
 
+**oci-env** db snapshot/restore:
+
+    oci-env db snapshot
+    oci-env db restore -f insights-fixture
+    oci-env pulpcore-manager migrate
+    oci-env poll
+
+
+
 ### Run a second/third environment
 
 [PR](https://github.com/ansible/galaxy_ng/pull/667)
