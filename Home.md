@@ -1,3 +1,6 @@
+> [!WARNING]  
+> No longer maintained
+
 [guidelines](https://github.com/ansible/ansible-hub-ui/blob/master/developer_guidelines.md)  
 [project wiki](https://github.com/ansible/galaxy_ng/wiki/)  
 [Devel setup](https://github.com/ansible/galaxy_ng/wiki/Development-Setup)
